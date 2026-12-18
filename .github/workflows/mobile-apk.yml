@@ -12,6 +12,9 @@ on:
         required: false
         default: ''
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -44,3 +47,13 @@ jobs:
           name: taskflow-apk
           path: mobile/android/app/build/outputs/apk/release/*.apk
           if-no-files-found: error
+      - name: Выложить APK в pre-release mobile-latest
+        working-directory: mobile/android/app/build/outputs/apk/release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp app-release.apk taskflow.apk
+          gh release view mobile-latest -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 || \
+            gh release create mobile-latest -R "$GITHUB_REPOSITORY" --prerelease --target "$GITHUB_SHA" \
+              --title "TaskFlow mobile (последняя сборка)" --notes "APK собирается автоматически из папки mobile/."
+          gh release upload mobile-latest taskflow.apk --clobber -R "$GITHUB_REPOSITORY"
