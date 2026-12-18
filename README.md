@@ -4,6 +4,10 @@
 
 **Стек:** Java 21, Spring Boot 3.5 (Web, Security, Data JPA, Validation), JWT, PostgreSQL · React + Vite + TypeScript · Docker Compose.
 
+## Мобильное приложение
+
+В папке [`mobile/`](mobile/README.md) лежит версия для iOS и Android (Expo / React Native) с теми же экранами, API и testID.
+
 ## Что умеет
 
 | Страница | Что можно тестировать |
