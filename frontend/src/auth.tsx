@@ -13,13 +13,10 @@ const AuthContext = createContext<AuthState | null>(null)
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null)
-  const [loading, setLoading] = useState(true)
+  const [loading, setLoading] = useState(() => !!tokenStorage.get())
 
   useEffect(() => {
-    if (!tokenStorage.get()) {
-      setLoading(false)
-      return
-    }
+    if (!tokenStorage.get()) return
     api
       .me()
       .then(setUser)
