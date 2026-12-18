@@ -5,6 +5,7 @@ import { Alert } from '../components/Alert'
 import { Button } from '../components/Button'
 import { Field } from '../components/Field'
 import { Screen } from '../components/Screen'
+import { ServerSettings } from '../components/ServerSettings'
 import { colors } from '../components/theme'
 import { ApiError } from '../lib/api'
 import { useAuth } from '../lib/auth'
@@ -57,6 +58,7 @@ export default function LoginScreen() {
           Зарегистрироваться
         </Text>
       </View>
+      <ServerSettings />
     </Screen>
   )
 }

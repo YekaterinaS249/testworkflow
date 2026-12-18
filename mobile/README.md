@@ -47,6 +47,18 @@ npx expo run:ios --configuration Release # .app для симулятора (н�
 
 Идентификаторы приложения: `com.taskflow.mobile` (Android package и iOS bundle id).
 
+### Запуск в облаке через Appetize
+
+Если нет Android Studio или Xcode, приложение можно открыть в браузере через [Appetize](https://appetize.io).
+
+1. Скачайте `taskflow.apk` из pre-release [mobile-latest](../../releases/tag/mobile-latest). Его собирает GitHub Actions (`.github/workflows/mobile-apk.yml`) при каждом изменении в `mobile/`.
+2. Откройте бэкенд в интернет туннелем (на компьютере, где запущен `docker compose`):
+   - без аккаунта: `brew install cloudflared` и `cloudflared tunnel --url http://localhost:8080`. В выводе будет адрес вида `https://xxxx.trycloudflare.com`, при каждом запуске новый;
+   - с постоянным адресом: бесплатный аккаунт ngrok и его статический домен, `ngrok http --url=<ваш-домен>.ngrok-free.app 8080`.
+3. Загрузите APK на appetize.io (Upload), запустите, на экране входа нажмите «Изменить» у строки «Сервер» и вставьте адрес туннеля. Адрес можно зашить и в сборку: Actions → Mobile APK → Run workflow → поле `api_url`.
+
+Бесплатный тариф Appetize: 30 минут в месяц, сессия до 3 минут.
+
 ### Быстрое превью в браузере
 
 `npx expo start --web` открывает приложение на `http://localhost:8081`. Бэкенду тогда нужен CORS для этого адреса: `CORS_ORIGINS=http://localhost:8081`.
@@ -66,6 +78,7 @@ Appium: Android `driver.findElement(AppiumBy.id("login-email-input"))`, iOS `App
   - пароль: `password-form`, префиксы `password-current`, `password-new`; `password-submit`, `password-success`
   - удаление: `delete-account-button`, `delete-modal`, `delete-modal-title`, `delete-modal-close`, `delete-modal-backdrop`, префикс `delete-password`; `delete-cancel`, `delete-confirm`
 - Шапка: `header-logo`, `header-username`, `logout-button`
+- Адрес сервера (на входе и регистрации): `server-url`, `server-edit`, префикс `server-url-field`; `server-save`, `server-reset`
 - Прочее: `app-loading` (пока проверяется сохранённый токен)
 
 Отличия от веба: нет `header`, `nav-login`, `nav-register` и `not-found`; переходы между входом и регистрацией только через `go-to-register` / `go-to-login`.

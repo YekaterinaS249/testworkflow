@@ -1,4 +1,4 @@
-import { Platform } from 'react-native'
+import { apiUrlStorage } from './config'
 import { tokenStorage } from './storage'
 
 export type User = {
@@ -26,22 +26,15 @@ export class ApiError extends Error {
   }
 }
 
-/**
- * Адрес бэкенда. Задаётся переменной EXPO_PUBLIC_API_URL (см. .env.example).
- * По умолчанию: эмулятор Android видит компьютер как 10.0.2.2, симулятор iOS и веб как localhost.
- * Для реального телефона укажите IP компьютера в локальной сети, например http://192.168.1.10:8080.
- */
-export const API_URL =
-  process.env.EXPO_PUBLIC_API_URL || (Platform.OS === 'android' ? 'http://10.0.2.2:8080' : 'http://localhost:8080')
-
 async function request<T>(method: string, path: string, body?: unknown): Promise<T> {
-  const headers: Record<string, string> = { 'Content-Type': 'application/json' }
+  // ngrok-skip-browser-warning: чтобы бесплатный ngrok не подсовывал свою страницу-предупреждение вместо JSON
+  const headers: Record<string, string> = { 'Content-Type': 'application/json', 'ngrok-skip-browser-warning': '1' }
   const token = await tokenStorage.get()
   if (token) headers.Authorization = `Bearer ${token}`
 
   let res: Response
   try {
-    res = await fetch(API_URL + path, { method, headers, body: body ? JSON.stringify(body) : undefined })
+    res = await fetch((await apiUrlStorage.get()) + path, { method, headers, body: body ? JSON.stringify(body) : undefined })
   } catch {
     throw new ApiError(0, 'Сервер недоступен')
   }

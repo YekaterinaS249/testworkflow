@@ -6,6 +6,7 @@ import { Button } from '../components/Button'
 import { Checkbox } from '../components/Checkbox'
 import { Field } from '../components/Field'
 import { Screen } from '../components/Screen'
+import { ServerSettings } from '../components/ServerSettings'
 import { colors } from '../components/theme'
 import { api, ApiError } from '../lib/api'
 import { hasErrors, validateEmail, validatePassword, validateUsername, type Errors } from '../lib/validation'
@@ -86,6 +87,7 @@ export default function RegisterScreen() {
           Войти
         </Text>
       </View>
+      <ServerSettings />
     </Screen>
   )
 }
